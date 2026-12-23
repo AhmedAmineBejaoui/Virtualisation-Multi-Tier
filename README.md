@@ -186,6 +186,7 @@ npm run db:push
 
 - Utilisateur non-root dans les conteneurs
 - Variables d'environnement pour les données sensibles
+- Les fichiers `.env` et `.env.*`, y compris ceux des sous-répertoires, sont exclus du contexte de build Docker. Fournir les secrets au conteneur à l'exécution plutôt que de les copier dans l'image.
 - Isolation des services via réseaux Docker
 - Proxy inverse pour la gestion des requêtes
 
@@ -202,6 +203,10 @@ npm run db:push
 - Volume persistant pour les données
 
 ## 🧪 Tests
+
+### Vérifier le contexte Docker
+Exécuter `bash scripts/test-docker-context.sh` pour vérifier avec Docker que les fichiers d'environnement factices sont exclus, sans réseau ni construction de l'image de production.
+
 
 ### Tester l'API
 ```bash
