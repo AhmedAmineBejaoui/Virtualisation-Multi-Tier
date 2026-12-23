@@ -204,6 +204,10 @@ npm run db:push
 
 ## 🧪 Tests
 
+### Vérifier le contexte Docker
+Exécuter `bash scripts/test-docker-context.sh` pour vérifier avec Docker que les fichiers d'environnement factices sont exclus, sans réseau ni construction de l'image de production.
+
+
 ### Tester l'API
 ```bash
 # Récupérer tous les todos
